@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUEGO TETRIS</title>
+
+    <!-- Vincular CSS -->
+    <link rel="stylesheet" href="css/hoja.css">
+</head>
+<nav class="menu">
+    <ul>
+        <li><a href="#intro">Introducción</a></li>
+        <li><a href="#caracteristicas">Caracteristicas</a></li>
+        <li><a href="#materiales">Lista materiales</a></li>
+        <li><a href="#conexiones">Conexiones</a></li>
+        <li><a href="#codigo">Codigo Arduino</a></li>
+        <li><a href="#Foto">Foto del proyecto</a></li>
+        <li><a href="#Video">Video del proyecto</a></li>
+    </ul>
+</nav>
+
+
+<body>
+
+    <h1>JUEGO TETRIS</h1>
+
+    <div class="conteiner01">
+        <header class="header">
+            <h2>PARTICIPANTES</h2>
+            <ul>
+                <li>Alejo Aguirre</li>
+                <li>Jonatan Schmidt</li>
+                <li>Lautaro Valles</li>
+            </ul>
+        </header>
+    </div>
+
+    <main>
+        <section id="intro" class="conteiner02">
+            <h2>INTRODUCCIÓN</h2>
+            <p>
+                Somos estudiantes de la escuela "El Obraje" del curso 5to Año C del 2025. 
+                A lo largo de este sitio web les explicaremos paso a paso la elaboración del famoso juego TETRIS
+            </p>
+            <p>
+                Pero primero les queremos dar un poco de contexto sobre este juego. Es un juego de rompecabezas donde piezas geométricas llamadas "tetriminos" caen desde la parte superior de la pantalla, y el jugador debe acomodarlas para formar líneas completas. Cuando una línea se completa, desaparece y suma puntos
+            </p>
+        </section>
+        <section id="caracteristicas" class="conteiner03">
+            <h2>CARACTERISTICAS DEL JUEGO</h2>
+            <ul>
+                <li>
+                    Creado por: Alexey Pajitnov
+                </li>
+                <li>
+                    ECreado el 6 de Junio de 1984
+                </li>
+                <li>Su nombre viene de unir tetra (ya que     todas las piezas tiene 4 bloques) y tennis (el deporte favorito de Alexey)    
+                </li>
+            <p>
+                Ahora si empezaremos a explicar nuestra elaboracion del juego
+            </p>
+        </section>
+        <section id="materiales"class="conteiner04"> 
+            <h2>MATERIALES</h2>
+                <p>
+                    A continuacion procederemos a listar los materiales electronicos y no electronicos que ulilizamos para este proyecto
+                </p>
+                <ul>
+                    <li>Pantalla de juego: MATRIZ LED 4-en-1 MAX7219 (32x8 LEDs en total).</li>
+                    <li>Pantalla de puntaje: Pantalla LCD I2C</li>
+                    <li>Controles: 4 botones o pulsadores</li>
+                    <li>Sonido: 1 Buzzer pasivo</li>
+                    <li>Conexiones: Protoboard, cables jumper, etc.</li>
+                    <li>Microcontrolador: 1 arduino 01 R3</li>   
+                    <li>Alimentacion: Corriente desde PC y capacitor</li>
+                </ul>
+                
+                
+        </section>
+        <section id="conexiones" class="conexiones">
+            <h2>SISTEMA DE CONEXIONES</h2>
+            <p>Este es el sistema de conexiones que nosotros decidimos utilizar </p>
+            <img src="img/RGrafica .png" alt="Materiales Utilizados">
+            <p>SISTEMA ESCRITO:</p>
+            <ol>
+                <li>Conexiones de alimentacion:</li>
+                <br>
+                <ul>
+                    <li>Conectar el pin <b>5V</b> del arduino a la fila <b>positiva(+)</b> de la proto.</li>
+                    <li>Conectar el pin <b>GND</b> del arduino a la fila <b>negativa(-) </b>del arduino</li>
+                </ul>
+                <br>
+                <li>Matriz LED MAX7219 (pantalla de juego)</li>
+                <br>
+                <ul>
+                    <li><b>VCC</b> = Fila Positiva (+) (5V)</li>
+                    <li><b>GND</b> = Fila Negativa (-) (GND)</li>
+                    <li><b>DIN (Data In)</b> = Pin Digital 12 del Arduino</li>
+                    <li><b>CS (Chip Select)</b> = Pin Digital 10 del Arduino</li>
+                    <li><b>CLK (Clock)</b> = Pin Digital 11 del Arduino</li>
+
+                </ul>
+                <br>
+                <li>Pantalla LCD 16x2 con I2C (marcador)</li>
+                <br>
+                <ul>
+                    <li><b>VCC</b> = Fila positiva (+) de la protoboard</li>
+                    <li><b>GND</b> = Fila negatica (-) de la protoboard</li>
+                    <li><b>SDA</b> = Pin analogico A4 del Arduino</li>
+                    <li><b>SCL</b> = Pin analogico A5 del Arduino</li>
+                </ul>
+                <br>
+                <li>Botones (controles)</li>
+                <br>
+                <ul>
+                    <li>
+                        <b>Boton1 (izquierda):</b>
+                            <ul>
+                                <li><b>Pata 1: </b> Pin digital 2 del ardiono</li>
+                                <li><b>Pata 2: </b> Fila negativa (-) (GND)</li>
+                            </ul>
+                    </li>
+                    <li>
+                        <b>Boton2 (derecha):</b>
+                            <ul>
+                                <li><b>Pata 1: </b> Pin digital 3 del arduinp</li>
+                                <li><b>Pata 2: </b> Fila negatica (-) (GND)</li>
+                            </ul>
+                    </li>
+                    <li>
+                        <b>Boton3 (rotar):</b>
+                            <ul>
+                                <li><b>Pata 1: </b> Pin digital 4 del arduino</li>
+                                <li><b>Pata 2: </b> Fila negativa (-) (GND)</li>
+                            </ul>
+                    </li>
+                    <li>
+                        <b>Boton4 (bajar):</b>
+                            <ul>
+                                <li><b>Pata 1: </b> Pin digital 5 del arduino</li>
+                                <li><b>Pata 2: </b> Fila negativa (-) (GND)</li>
+                            </ul>
+                    </li>
+                </ul>
+                <br>
+                <li>Buzzer (sonido)</li>
+                <br>
+                <ul>
+                    <li><b>Pata positiva (+):</b> Pin digital 8 del arduino</li>
+                    <li><b>Pata negativa (-):</b> Fila negativa (-) (GND)</li>
+            </ol>
+        </section>
+        <section class="code">
+            <h2>CODIGO UTILIZADO</h2>
+            <section id="codigo" class="Codigo">
+            <pre><code>
+            /* ============================================================
+            BLOQUE 1 — LIBRERÍAS Y HARDWARE
+            Estas librerías nos permiten controlar:
+            • Matrices LED con MAX7219
+            • Pantalla LCD I2C
+            • Botones
+            • Buzzer
+            ============================================================ */
+            #include &lt;LedControl.h&gt;
+            #include &lt;Wire.h&gt;
+            #include &lt;LiquidCrystal_I2C.h&gt;
+
+            /* ============================================================
+                BLOQUE 2 — CONFIGURACIÓN DE PINES
+                Definimos los pines donde conectamos:
+                • Matriz LED (DIN, CLK, CS)
+                • Botones de control
+                • Buzzer
+                Además, definimos cuántas matrices tenemos (4 módulos = 8x32)
+            ============================================================ */
+            #define DIN_PIN   12
+            #define CLK_PIN   10
+            #define CS_PIN    11
+            #define NUM_DEVICES 4
+
+            LedControl lc = LedControl(DIN_PIN, CLK_PIN, CS_PIN, NUM_DEVICES);
+
+            // LCD I2C (dirección 0x27, tamaño 16x2)
+            LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+            // Botones
+            const int LEFT_PIN   = 7;
+            const int RIGHT_PIN  = 5;
+            const int ROTATE_PIN = 3;
+            const int DOWN_PIN   = 1;
+
+            // Buzzer
+            const int BUZZER_PIN = 8;
+
+            /* ============================================================
+                BLOQUE 3 — TABLERO Y PIEZAS DEL TETRIS
+                Creamos el tablero de 8 columnas x 32 filas.
+                También definimos los 7 tetrominos originales (I, O, T, S, Z, J, L)
+                Cada pieza es una matriz 4x4.
+            ============================================================ */
+            const int BOARD_WIDTH = 8;
+            const int BOARD_HEIGHT = 32;
+            byte board[BOARD_HEIGHT][BOARD_WIDTH];
+
+            // Tetrominos
+            const byte PIECES[7][4][4] = {
+            /* ... (TUS PIEZAS, SIN CAMBIAR) ... */
+            };
+
+            /* ============================================================
+                BLOQUE 4 — VARIABLES DEL JUEGO
+                Guardamos:
+                • pieza actual
+                • posición en pantalla
+                • velocidad de caída
+                • puntaje, líneas y nivel
+                • bandera de game over
+            ============================================================ */
+            byte currentPiece[4][4];
+            int currentX = 2;
+            int currentY = -1;
+            int pieceType = 0;
+
+            unsigned long lastFallTime = 0;
+            int fallSpeed = 500;
+            int score = 0;
+            int linesCleared = 0;
+            int level = 1;
+            bool gameOver = false;
+
+            // Anti-rebote de botones
+            unsigned long lastButtonPress = 0;
+            const int DEBOUNCE_DELAY = 120;
+
+            /* ============================================================
+                BLOQUE 5 — SONIDOS DEL BUZZER
+                Notas musicales para efectos:
+                • movimiento
+                • rotación
+                • borrar línea
+                • subir nivel
+                • game over
+            ============================================================ */
+            #define NOTE_C4 262
+            #define NOTE_E4 330
+            #define NOTE_F4 349
+            #define NOTE_G4 392
+            #define NOTE_C5 523
+            #define NOTE_E5 659
+            #define NOTE_G5 784
+            #define NOTE_C6 1047
+
+            /* ============================================================
+                BLOQUE 6 — PROTOTIPOS
+                Es una lista de funciones que vamos a usar.
+                Nos permite tener el código ordenado.
+            ============================================================ */
+            void clearBoard();
+            void spawnNewPiece();
+            void drawGame();
+            void drawLed(int x, int y, bool state);
+            void handleInput();
+            bool canMove(int dx, int dy);
+            bool checkCollision(int x, int y);
+            void rotatePiece();
+            void fixPieceToBoard();
+            void checkLines();
+            void updateLCD();
+            void playSound(int freq, int dur);
+            void playLineClearMelody();
+            void playLevelUpMelody();
+            void playGameOverMelody();
+            void triggerGameOver();
+
+            /* ============================================================
+                BLOQUE 7 — SETUP
+                Configuramos todo al iniciar:
+                • Matrices LED
+                • LCD
+                • Botones
+                • Buzzer
+                • Semilla aleatoria
+                Luego iniciamos el juego.
+            ============================================================ */
+            void setup() {
+                Serial.begin(115200);
+
+                // Inicializa las matrices LED
+                for (int d = 0; d &lt; NUM_DEVICES; d++) {
+                    lc.shutdown(d, false);
+                    lc.setIntensity(d, 8);
+                    lc.clearDisplay(d);
+                }
+
+                // LCD I2C
+                lcd.init();
+                lcd.backlight();
+                lcd.setCursor(0,0);
+                lcd.print("TETRIS ARDUINO");
+                lcd.setCursor(0,1);
+                lcd.print("Iniciando...");
+
+                // Botones y buzzer
+                pinMode(LEFT_PIN, INPUT_PULLUP);
+                pinMode(RIGHT_PIN, INPUT_PULLUP);
+                pinMode(ROTATE_PIN, INPUT_PULLUP);
+                pinMode(DOWN_PIN, INPUT_PULLUP);
+                pinMode(BUZZER_PIN, OUTPUT);
+
+                delay(900);
+
+                // Inicia el juego
+                randomSeed(analogRead(A0));
+                clearBoard();
+                spawnNewPiece();
+                updateLCD();
+                drawGame();
+            }
+
+            /* ============================================================
+                BLOQUE 8 — LOOP PRINCIPAL
+                Este es el ciclo del juego:
+                • procesar botones
+                • bajar la pieza cada cierto tiempo
+                • fijar la pieza si toca fondo
+                • dibujar todo nuevamente
+            ============================================================ */
+            void loop() {
+                if (gameOver) return;
+
+                handleInput();
+
+                unsigned long now = millis();
+                if (now - lastFallTime > (unsigned long)fallSpeed) {
+
+                    if (canMove(0, 1)) {
+                        currentY++; // la pieza baja
+                    } else {
+                        fixPieceToBoard(); // se pega al tablero
+                        playSound(450, 60);
+                        checkLines();       // chequeamos líneas completas
+                        spawnNewPiece();    // nueva pieza
+
+                        // si aparece chocando: game over
+                        if (checkCollision(currentX, currentY)) {
+                            triggerGameOver();
+                        }
+                    }
+
+                    lastFallTime = now;
+                    drawGame();
+                }
+            }
+
+            /* ============================================================
+                BLOQUE 9 — LIMPIAR EL TABLERO
+                Resetea el tablero completamente.
+            ============================================================ */
+            void clearBoard() {
+                for (int y = 0; y &lt; BOARD_HEIGHT; y++)
+                    for (int x = 0; x &lt; BOARD_WIDTH; x++)
+                        board[y][x] = 0;
+            }
+
+            /* ============================================================
+                BLOQUE 10 — NUEVA PIEZA
+                Elige una pieza aleatoria y la coloca arriba del tablero.
+            ============================================================ */
+            void spawnNewPiece() {
+                pieceType = random(0, 7);
+
+                for (int y = 0; y &lt; 4; y++)
+                    for (int x = 0; x &lt; 4; x++)
+                        currentPiece[y][x] = PIECES[pieceType][y][x];
+
+                currentX = 2;
+                currentY = -1;
+            }
+
+            /* ============================================================
+                BLOQUE 11 — CONTROLES DEL JUGADOR
+                Botones:
+                • Izquierda
+                • Derecha
+                • Rotar
+                • Caída rápida
+                También incluye reacciones de sonido y actualización del LCD.
+            ============================================================ */
+            void handleInput() {
+                unsigned long now = millis();
+                if (now - lastButtonPress &lt; DEBOUNCE_DELAY) return;
+
+                bool moved = false;
+
+                // Mover a la izquierda
+                if (digitalRead(LEFT_PIN) == LOW) {
+                    if (canMove(-1, 0)) {
+                        currentX--;
+                        playSound(700, 40);
+                        moved = true;
+                    }
+                    lastButtonPress = now;
+                }
+                // Mover a la derecha
+                else if (digitalRead(RIGHT_PIN) == LOW) {
+                    if (canMove(1, 0)) {
+                        currentX++;
+                        playSound(700, 40);
+                        moved = true;
+                    }
+                    lastButtonPress = now;
+                }
+                // Rotar pieza
+                else if (digitalRead(ROTATE_PIN) == LOW) {
+                    rotatePiece();
+                    playSound(900, 60);
+                    moved = true;
+                    lastButtonPress = now;
+                }
+                // Caída rápida
+                else if (digitalRead(DOWN_PIN) == LOW) {
+                    if (canMove(0, 1)) {
+                        currentY++;
+                        score++; // puntos extra
+                        playSound(500, 20);
+                        moved = true;
+                    }
+                    lastButtonPress = now;
+                }
+
+                if (moved) {
+                    drawGame();
+                    updateLCD();
+                }
+            }
+
+            /* ============================================================
+                BLOQUE 12 — DETECCIÓN DE COLISIONES
+                Verifica si la pieza puede moverse sin chocar.
+            ============================================================ */
+            bool canMove(int dx, int dy) {
+                for (int py = 0; py &lt; 4; py++) {
+                    for (int px = 0; px &lt; 4; px++) {
+                        if (currentPiece[py][px]) {
+                            int nx = currentX + px + dx;
+                            int ny = currentY + py + dy;
+                            if (checkCollision(nx, ny)) return false;
+                        }
+                    }
+                }
+                return true;
+            }
+
+            bool checkCollision(int x, int y) {
+                if (x &lt; 0 || x >= BOARD_WIDTH) return true;
+                if (y >= BOARD_HEIGHT) return true;
+
+                if (y &lt; 0) return false;
+
+                if (board[y][x]) return true;
+
+                return false;
+            }
+
+            /* ============================================================
+                BLOQUE 13 — ROTACIÓN
+                Rota la pieza 90°.
+                Si la rotación choca, se revierte.
+            ============================================================ */
+            void rotatePiece() {
+                byte temp[4][4];
+                for (int y = 0; y &lt; 4; y++)
+                    for (int x = 0; x &lt; 4; x++)
+                        temp[y][x] = currentPiece[y][x];
+
+                byte rotated[4][4];
+                for (int y = 0; y &lt; 4; y++)
+                    for (int x = 0; x &lt; 4; x++)
+                        rotated[y][x] = temp[3 - x][y];
+
+                for (int y = 0; y &lt; 4; y++)
+                    for (int x = 0; x &lt; 4; x++)
+                        currentPiece[y][x] = rotated[y][x];
+
+                if (!canMove(0, 0)) {
+                    for (int y = 0; y &lt; 4; y++)
+                        for (int x = 0; x &lt; 4; x++)
+                            currentPiece[y][x] = temp[y][x];
+                }
+            }
+
+            /* ============================================================
+                BLOQUE 14 — FIJAR PIEZA AL TABLERO
+                Cuando la pieza toca el piso, pasa a formar parte del tablero.
+            ============================================================ */
+            void fixPieceToBoard() {
+                for (int py = 0; py &lt; 4; py++) {
+                    for (int px = 0; px &lt; 4; px++) {
+                        if (currentPiece[py][px]) {
+                            int bx = currentX + px;
+                            int by = currentY + py;
+                            if (by >= 0 && by &lt; BOARD_HEIGHT)
+                                board[by][bx] = 1;
+                        }
+                    }
+                }
+            }
+
+            /* ============================================================
+                BLOQUE 15 — DETECCIÓN DE LÍNEAS COMPLETAS
+                Si una fila se llena:
+                • suma puntos
+                • la borra
+                • baja todo lo demás
+                También aumenta nivel y velocidad.
+            ============================================================ */
+            void checkLines() {
+                int linesFound = 0;
+
+                for (int y = BOARD_HEIGHT - 1; y >= 0; y--) {
+                    bool full = true;
+
+                    for (int x = 0; x &lt; BOARD_WIDTH; x++)
+                        if (!board[y][x]) { full = false; break; }
+
+                    if (full) {
+                        linesFound++;
+                        playLineClearMelody();
+
+                        // Bajar todo lo de arriba
+                        for (int yy = y; yy > 0; yy--)
+                            for (int x = 0; x &lt; BOARD_WIDTH; x++)
+                                board[yy][x] = board[yy - 1][x];
+
+                        for (int x = 0; x &lt; BOARD_WIDTH; x++)
+                            board[0][x] = 0;
+
+                        y++;
+                    }
+                }
+
+                // Puntaje
+                if (linesFound == 1) score += 100;
+                if (linesFound == 2) score += 300;
+                if (linesFound == 3) score += 500;
+                if (linesFound >= 4) score += 800;
+
+                linesCleared += linesFound;
+
+                // Subir nivel cada 10 líneas
+                int newLevel = linesCleared / 10 + 1;
+                if (newLevel > level) {
+                    level = newLevel;
+                    fallSpeed = max(100, fallSpeed - 50);
+                    playLevelUpMelody();
+                }
+
+                updateLCD();
+            }
+
+            /* ============================================================
+                BLOQUE 16 — DIBUJAR EL JUEGO
+                Convierte las coordenadas del tetris (8x32)
+                en coordenadas para cada módulo 8x8.
+            ============================================================ */
+            void drawGame() {
+                for (int d = 0; d &lt; NUM_DEVICES; d++)
+                    lc.clearDisplay(d);
+
+                for (int y = 0; y &lt; BOARD_HEIGHT; y++)
+                    for (int x = 0; x &lt; BOARD_WIDTH; x++)
+                        if (board[y][x]) drawLed(x, y, true);
+
+                for (int py = 0; py &lt; 4; py++)
+                    for (int px = 0; px &lt; 4; px++)
+                        if (currentPiece[py][px]) {
+                            int gx = currentX + px;
+                            int gy = currentY + py;
+                            drawLed(gx, gy, true);
+                        }
+            }
+
+            void drawLed(int x, int y, bool state) {
+                int device = 3 - (y / 8);
+                int row = 7 - x;
+                int col = y % 8;
+                lc.setLed(device, row, col, state);
+            }
+
+            /* ============================================================
+                BLOQUE 17 — LCD
+                Muestra:
+                • Score
+                • Nivel
+                • Líneas
+            ============================================================ */
+            void updateLCD() {
+                lcd.clear();
+                lcd.setCursor(0,0);
+                lcd.print("Score:");
+                lcd.print(score);
+                lcd.setCursor(0,1);
+                lcd.print("Lvl:");
+                lcd.print(level);
+                lcd.print(" Ln:");
+                lcd.print(linesCleared);
+            }
+
+            /* ============================================================
+                BLOQUE 18 — SONIDOS
+                Efectos del juego.
+            ============================================================ */
+            void playSound(int freq, int dur) {
+                tone(BUZZER_PIN, freq, dur);
+                delay(10);
+            }
+
+            void playLineClearMelody() {
+                tone(BUZZER_PIN, NOTE_C5, 80); delay(100);
+                tone(BUZZER_PIN, NOTE_E5, 80); delay(100);
+                tone(BUZZER_PIN, NOTE_G5, 120); delay(140);
+            }
+
+            void playLevelUpMelody() {
+                tone(BUZZER_PIN, NOTE_E5, 120); delay(140);
+                tone(BUZZER_PIN, NOTE_G5, 120); delay(140);
+                tone(BUZZER_PIN, NOTE_C6, 220); delay(260);
+            }
+
+            void playGameOverMelody() {
+                tone(BUZZER_PIN, NOTE_G4, 220); delay(250);
+                tone(BUZZER_PIN, NOTE_F4, 220); delay(250);
+                tone(BUZZER_PIN, NOTE_E4, 220); delay(250);
+                tone(BUZZER_PIN, NOTE_C4, 500); delay(520);
+            }
+
+            /* ============================================================
+                BLOQUE 19 — GAME OVER
+                Muestra mensaje, reproduce melodía y anima la pantalla.
+            ============================================================ */
+            void triggerGameOver() {
+                gameOver = true;
+
+                lcd.clear();
+                lcd.setCursor(0,0);
+                lcd.print("  GAME OVER!  ");
+                lcd.setCursor(0,1);
+                lcd.print("Score: ");
+                lcd.print(score);
+
+                playGameOverMelody();
+
+                for (int y = BOARD_HEIGHT - 1; y >= 0; y--)
+                    for (int x = 0; x &lt; BOARD_WIDTH; x++) {
+                        drawLed(x, y, true);
+                        delay(2);
+                    }
+            }
+
+            </code></pre>
+            </section>
+        </section>
+        <section id="Foto" class="material_imagen">
+            <h2>FOTO DEL PROYECTO</h2>
+            <img src="img/LA FOTO.jpeg" alt="Arduino Funcionando">
+        </section>
+        <section id="Video" class="conteiner02">
+            <h2>VIDEO DEL PROYECTO</h2>
+
+            <div class="video-container">
+                <video controls>
+                    <source src="img/ELVIDEO.mp4" type="video/mp4">
+                    Tu navegador no puede reproducir el video.
+                </video>
+            </div>
+        </section>
+
+    </main>
+    <footer class="final"> 
+        <p>Alejo Aguirre - Jonatan Schmidt - Lautaro Valles</p>
+        <p>Proyecto final - Laboratorio de hardware - 2025</p>
+    </footer>
+</body>
+</html>
